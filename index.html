@@ -1,0 +1,541 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pemesanan Tiket Konser</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <style>
+    /* Simple aesthetic tweaks */
+    :root{--accent:#6f42c1}
+    body{background:#f7f7fb}
+    .hero{background-image:url('https://images.unsplash.com/photo-1506157786151-b8491531f063?auto=format&fit=crop&w=1400&q=60');background-size:cover;background-position:center;color:#fff}
+    .overlay{background:linear-gradient(180deg, rgba(0,0,0,0.45), rgba(0,0,0,0.6));}
+    .card-ticket{border-radius:1rem;box-shadow:0 6px 18px rgba(25,30,50,0.08)}
+    .seat{width:28px;height:28px;border-radius:6px;display:inline-block;margin:4px;cursor:pointer;font-size:11px;line-height:28px;text-align:center}
+    .seat.available{background:#e9ecef}
+    .seat.selected{background:var(--accent);color:#fff}
+    .seat.sold{background:#adb5bd;cursor:not-allowed}
+  </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-light bg-white shadow-sm">
+  <div class="container">
+    <a class="navbar-brand d-flex align-items-center gap-2" href="#">
+      <div class="rounded-circle bg-primary text-white d-flex justify-content-center align-items-center" style="width:44px;height:44px;font-weight:700">KM</div>
+      <div>
+        <div style="font-weight:700">UNPAMPHORIA</div>
+        <small class="text-muted">Booking tiket konser</small>
+      </div>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center">
+        <li class="nav-item"><a class="nav-link active" href="#events">Event</a></li>
+        <li class="nav-item"><a class="nav-link" href="#how">Cara Pesan</a></li>
+        <li class="nav-item"><a class="nav-link" href="#contact">Kontak</a></li>
+        <li class="nav-item ms-2"><button class="btn btn-outline-primary" data-bs-toggle="modal" data-bs-target="#loginModal">Login</button></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="hero py-5">
+  <div class="overlay py-5">
+    <div class="container text-center py-5">
+      <h1 class="display-5 fw-bold">UNPAMPHORIA 1.0 </h1>
+      <p class="lead">Nikmati musik live dari artis favorit — pilih kursi & pesan tiket sekarang.</p>
+      <div class="d-flex justify-content-center gap-2 mt-4">
+        <a href="#events" class="btn btn-light btn-lg">Lihat Event</a>
+        <a href="#how" class="btn btn-outline-light btn-lg">Cara Pesan</a>
+      </div>
+    </div>
+  </div>
+</header>
+
+<!-- EVENTS -->
+<section id="events" class="py-5">
+  <div class="container">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+      <h2 class="h4">Upcoming Concerts</h2>
+      <div>
+        <select class="form-select form-select-sm" style="width:180px;display:inline-block">
+          <option>Semua Kategori</option>
+          <option>Hindia</option>
+          <option>FEAST</option>
+          <option>TENXI</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="row g-4">
+      <!-- Hindia card -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-ticket h-100">
+          <img src="hindia2.jpg" class="card-img-top rounded-top" alt="Hindia Concert">
+          <div class="card-body">
+            <h5 class="card-title">Hindia Live</h5>
+            <p class="card-text text-muted">Taman UNPAM viktor — 10 Jan 2026</p>
+            <p class="mb-2">with KTM UNPAM <strong>Rp 50.000</strong></p>
+            <p class="mb-2">non KTM UNPAM <strong>Rp 150.000</strong></p>
+            <div class="d-flex justify-content-between align-items-center">
+              <!-- data-base-normal & data-base-student used by modal -->
+              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#ticketModal" data-event="Hindia Live" data-base-normal="150000" data-base-student="50000">Pesan Tiket</button>
+              <a href="#" class="text-decoration-none">Detail &nbsp;→</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Feast card -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-ticket h-100">
+          <img src="feast.jpg" class="card-img-top rounded-top" alt="Feast Concert">
+          <div class="card-body">
+            <h5 class="card-title">Feast — The Tour</h5>
+            <p class="card-text text-muted">Taman UNPAM Viktor — 22 Jan 2026</p>
+            <p class="mb-2">with KTM UNPAM <strong>Rp 50.000</strong></p>
+            <p class="mb-2">non KTM UNPAM <strong>Rp 150.000</strong></p>
+            <div class="d-flex justify-content-between align-items-center">
+              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#ticketModal" data-event="Feast — The Tour" data-base-normal="150000" data-base-student="50000">Pesan Tiket</button>
+              <a href="#" class="text-decoration-none">Detail &nbsp;→</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tenxi card -->
+      <div class="col-md-6 col-lg-4">
+        <div class="card card-ticket h-100">
+          <img src="tenxi.jpg" class="card-img-top rounded-top" alt="Tenxi Concert">
+          <div class="card-body">
+            <h5 class="card-title">Tenxi "Horeg"</h5>
+            <p class="card-text text-muted">Taman UNPAM Viktor — 05 Feb 2026</p>
+            <p class="mb-2">with KTM UNPAM <strong>Rp 80.000</strong></p>
+            <p class="mb-2">non KTM UNPAM <strong>Rp 120.000</strong></p>
+            <div class="d-flex justify-content-between align-items-center">
+              <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#ticketModal" data-event="Tenxi Showcase" data-base-normal="120000" data-base-student="80000">Pesan Tiket</button>
+              <a href="#" class="text-decoration-none">Detail &nbsp;→</a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HOW TO -->
+<section id="how" class="py-5 bg-white">
+  <div class="container">
+    <h3 class="h5 mb-3">Cara Pesan</h3>
+    <div class="row">
+      <div class="col-md-4">
+        <div class="card p-3">
+          <div class="fw-bold">1. Pilih Event</div>
+          <div class="text-muted small">Lihat detail & tanggal acara</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3">
+          <div class="fw-bold">2. Pilih Kursi</div>
+          <div class="text-muted small">Klik pada layout tempat duduk</div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="card p-3">
+          <div class="fw-bold">3. Bayar & Terima E-Ticket</div>
+          <div class="text-muted small">Pembayaran online dan kirim E-ticket ke email</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKET MODAL -->
+<div class="modal fade" id="ticketModal" tabindex="-1">
+  <div class="modal-dialog modal-lg modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Pesan Tiket</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row">
+          <div class="col-md-6">
+            <h6 id="eventName">Event Name</h6>
+            <p class="text-muted">Pilih jumlah tiket dan kategori</p>
+
+            <!-- KTM checkbox -->
+            <div class="form-check mb-3">
+              <input class="form-check-input" type="checkbox" value="" id="isStudent">
+              <label class="form-check-label" for="isStudent">
+                Saya mahasiswa UNPAM (KTM) — dapat harga khusus
+              </label>
+            </div>
+
+            <div class="mb-3">
+              <label class="form-label">Kategori</label>
+              <select class="form-select" id="kategoriSelect">
+                <option value="3">VIP</option>
+                <option value="1.6">Festival</option>
+                <option value="1" selected>Reguler</option>
+              </select>
+              <div class="form-text">Harga dasar event akan dikalikan dengan faktor kategori (Reguler = 1).</div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label">Jumlah</label>
+              <input type="number" class="form-control" value="1" min="1" max="10" id="jumlahInput">
+            </div>
+
+            <hr>
+            <p class="mb-1"><strong>Total:</strong> <span id="totalPrice">Rp 0</span></p>
+            <div class="mt-3 d-flex gap-2">
+              <button class="btn btn-outline-secondary" data-bs-toggle="offcanvas" data-bs-target="#seatCanvas">Pilih Kursi</button>
+              <button class="btn btn-primary ms-auto" id="checkoutBtn">Checkout</button>
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="border rounded p-3 text-center">
+              <small class="text-muted">Preview E-Ticket</small>
+              <div class="my-3">
+                <div class="badge bg-secondary">E-TICKET</div>
+                <h5 class="mt-2" id="previewEvent">Konser — 25 Des 2025</h5>
+                <p class="text-muted mb-0" id="previewVenue">Taman UNPAM Viktor — Kategori: Festival</p>
+                <p class="small text-muted mt-2" id="priceNote"></p>
+              </div>
+              <img src="https://images.unsplash.com/photo-1514512364185-7e3b0f16d6e2?auto=format&fit=crop&w=600&q=60" class="img-fluid rounded" alt="ticket preview">
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SEAT PICKER OFFCANVAS -->
+<div class="offcanvas offcanvas-end" tabindex="-1" id="seatCanvas">
+  <div class="offcanvas-header">
+    <h5 class="offcanvas-title">Pilih Kursi</h5>
+    <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas"></button>
+  </div>
+  <div class="offcanvas-body">
+    <p class="small text-muted">Klik kursi untuk memilih (hanya demo layout sederhana).</p>
+    <div class="d-flex justify-content-center mb-3">
+      <div style="background:#222;color:#fff;padding:8px 18px;border-radius:6px;font-weight:600">Panggung</div>
+    </div>
+    <div class="text-center mb-3">
+      <!-- seats grid -->
+      <div id="seats">
+        <!-- rows generated by JS -->
+      </div>
+    </div>
+    <div class="mt-3">
+      <p class="mb-1">Kursi terpilih: <span id="selectedSeats">-</span></p>
+      <button class="btn btn-primary" id="confirmSeats">Konfirmasi Kursi</button>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT (SIMPLE) -->
+<div class="container py-5" id="contact">
+  <div class="row justify-content-center">
+    <div class="col-md-8">
+      <div class="card p-4">
+        <h5>Checkout</h5>
+        <form id="checkoutForm">
+          <div class="mb-3">
+            <label class="form-label">Nama Lengkap</label>
+            <input class="form-control" required id="nameInput">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control" required id="emailInput">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Metode Pembayaran</label>
+            <select class="form-select" id="paymentSelect">
+              <option>Transfer Bank</option>
+              <option>OVO</option>
+              <option>GoPay</option>
+              <option>Credit Card</option>
+            </select>
+          </div>
+          <div class="d-flex justify-content-end">
+            <button class="btn btn-success" type="submit">Bayar Sekarang</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer class="py-4 bg-white">
+  <div class="container d-flex justify-content-between">
+    <div>
+      <strong>UNPAMPHORIA</strong>
+      <div class="text-muted small">© 2025</div>
+    </div>
+    <div class="text-muted small">Support: UNPAMPHORIA@gmail.com</div>
+  </div>
+</footer>
+
+<!-- LOGIN MODAL (FADE IN) -->
+<div class="modal fade" id="loginModal" tabindex="-1">
+  <div class="modal-dialog modal-sm modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Login</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <form>
+          <div class="mb-3">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control">
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control">
+          </div>
+          <div class="d-grid">
+            <button class="btn btn-primary">Masuk</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- E-TICKET MODAL -->
+<div class="modal fade" id="eTicketModal" tabindex="-1">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">E-Ticket Kamu</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="border rounded p-3 text-center">
+          <div class="badge bg-secondary mb-2">E-TICKET</div>
+          <h5 id="ticketEventText">Nama Event</h5>
+          <p class="mb-1" id="ticketNameText">Nama: -</p>
+          <p class="mb-1" id="ticketEmailText">Email: -</p>
+          <p class="mb-1" id="ticketSeatText">Kursi: -</p>
+          <p class="fw-bold mb-0" id="ticketTotalText">Total: Rp 0</p>
+          <hr>
+          <small class="text-muted">
+            Tunjukkan e-ticket ini saat check-in di venue konser.
+          </small>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+  // Wrap everything that touches DOM in DOMContentLoaded to avoid timing issues
+  document.addEventListener('DOMContentLoaded', function() {
+    // Ensure we reference the modal element (not a Bootstrap Modal instance)
+    var ticketModalEl = document.getElementById('ticketModal');
+
+    // store current base prices (normal/student) for selected event in modal dataset
+    function setModalBasePrices(normal, student){
+      if(!ticketModalEl) return;
+      ticketModalEl.dataset.baseNormal = normal;
+      ticketModalEl.dataset.baseStudent = student;
+    }
+
+    if (ticketModalEl && typeof ticketModalEl.addEventListener === 'function') {
+      ticketModalEl.addEventListener('show.bs.modal', function (event) {
+        var button = event.relatedTarget;
+        var eventName = button ? button.getAttribute('data-event') : 'Event Name';
+        var baseNormal = button ? parseInt(button.getAttribute('data-base-normal')||0,10) : 0;
+        var baseStudent = button ? parseInt(button.getAttribute('data-base-student')||baseNormal,10) : baseNormal;
+        // update title and preview
+        var titleEl = ticketModalEl.querySelector('#eventName');
+        var previewEl = ticketModalEl.querySelector('#previewEvent');
+        var priceNote = ticketModalEl.querySelector('#priceNote');
+        if (titleEl) titleEl.textContent = eventName;
+        if (previewEl) previewEl.textContent = eventName + ' — pilih kategori & jumlah';
+        if(priceNote) priceNote.textContent = 'Harga normal: ' + formatRupiah(baseNormal) + (baseStudent && baseStudent<baseNormal ? ' / Harga KTM UNPAM: '+ formatRupiah(baseStudent) : '');
+        // store in modal dataset for calculation
+        setModalBasePrices(baseNormal, baseStudent);
+        // reset student checkbox
+        var studentCheckbox = document.getElementById('isStudent');
+        if(studentCheckbox) studentCheckbox.checked = false;
+        // reset category and jumlah
+        var kategori = document.getElementById('kategoriSelect');
+        var jumlah = document.getElementById('jumlahInput');
+        if(kategori) kategori.value = '1';
+        if(jumlah) jumlah.value = 1;
+        // update totals
+        updateTotal();
+      });
+    } else {
+      // Fallback: if element not found or doesn't support addEventListener, log for debugging
+      console.warn('ticketModal element not ready or does not support addEventListener');
+    }
+
+    // Update total price when kategori or jumlah changes
+    var kategoriSelect = document.getElementById('kategoriSelect');
+    var jumlahInput = document.getElementById('jumlahInput');
+    var totalPriceEl = document.getElementById('totalPrice');
+    var studentCheckbox = document.getElementById('isStudent');
+
+    function formatRupiah(num){
+      if(isNaN(num)) num = 0;
+      return 'Rp ' + Math.round(num).toString().replace(/\B(?=(\d{3})+(?!\d))/g, '.');
+    }
+
+    function updateTotal(){
+      var baseNormal = ticketModalEl ? parseInt(ticketModalEl.dataset.baseNormal||0,10) : 0;
+      var baseStudent = ticketModalEl ? parseInt(ticketModalEl.dataset.baseStudent||baseNormal,10) : baseNormal;
+      var isStudent = studentCheckbox ? studentCheckbox.checked : false;
+      var factor = kategoriSelect ? parseFloat(kategoriSelect.value) : 1;
+      var qty = jumlahInput ? parseInt(jumlahInput.value,10) || 1 : 1;
+      var base = isStudent ? baseStudent : baseNormal;
+      var total = base * factor * qty;
+      if(totalPriceEl) totalPriceEl.textContent = formatRupiah(total);
+      // update preview text for category
+      var previewVenue = document.getElementById('previewVenue');
+      if(previewVenue && kategoriSelect){
+        var label = kategoriSelect.options[kategoriSelect.selectedIndex].text;
+        previewVenue.textContent = 'Kategori: ' + label;
+      }
+    }
+
+    if(kategoriSelect) kategoriSelect.addEventListener('change', updateTotal);
+    if(jumlahInput) jumlahInput.addEventListener('input', updateTotal);
+    if(studentCheckbox) studentCheckbox.addEventListener('change', updateTotal);
+    // initialize
+    updateTotal();
+
+    // Generate simple seats layout
+    (function(){
+      var seatsWrap = document.getElementById('seats');
+      if(!seatsWrap) return;
+      var rows = 6, cols = 10;
+      for(var r=0;r<rows;r++){
+        var rowDiv = document.createElement('div');
+        rowDiv.className='mb-2';
+        for(var c=0;c<cols;c++){
+          var seat = document.createElement('div');
+          seat.className='seat available';
+          seat.dataset.id = String.fromCharCode(65+r)+(c+1);
+          seat.textContent = seat.dataset.id;
+          seat.addEventListener('click', function(){
+            if(this.classList.contains('sold')) return;
+            this.classList.toggle('selected');
+            updateSelected();
+          });
+          rowDiv.appendChild(seat);
+        }
+        seatsWrap.appendChild(rowDiv);
+      }
+
+      // mark some seats sold for demo
+      var sold = ['A1','A2','B4','C7','D5'];
+      sold.forEach(function(s){
+        var el = document.querySelector('[data-id="'+s+'"]');
+        if(el){el.classList.remove('available');el.classList.add('sold');}
+      });
+    })();
+
+    function updateSelected(){
+      var selected = Array.from(document.querySelectorAll('.seat.selected')).map(function(s){return s.dataset.id});
+      var selEl = document.getElementById('selectedSeats');
+      if(selEl) selEl.textContent = selected.length? selected.join(', '): '-';
+    }
+
+    var confirmSeatsBtn = document.getElementById('confirmSeats');
+    if(confirmSeatsBtn){
+      confirmSeatsBtn.addEventListener('click', function(){
+        var selected = Array.from(document.querySelectorAll('.seat.selected')).map(function(s){return s.dataset.id});
+        if(selected.length===0) { alert('Pilih kursi dulu.'); return; }
+        // Use getOrCreateInstance to ensure we have an Offcanvas instance
+        var offcanvasEl = document.getElementById('seatCanvas');
+        var offcanvas = offcanvasEl ? bootstrap.Offcanvas.getOrCreateInstance(offcanvasEl) : null;
+        if(offcanvas) offcanvas.hide();
+        alert('Kursi pilihan: '+selected.join(', '));
+      });
+    }
+
+    // Simple checkout button demo (scrolls to checkout)
+    var checkoutBtn = document.getElementById('checkoutBtn');
+    if(checkoutBtn){
+      checkoutBtn.addEventListener('click', function(){
+        // ensure modal is hidden via bootstrap Modal instance
+        var modalEl = document.getElementById('ticketModal');
+        var modal = modalEl ? bootstrap.Modal.getOrCreateInstance(modalEl) : null;
+        if(modal) modal.hide();
+        var el = document.getElementById('contact');
+        if(el) el.scrollIntoView({behavior:'smooth'});
+      });
+    }
+
+    // Simple checkout form submit (show E-Ticket modal)
+    var checkoutForm = document.getElementById('checkoutForm');
+    if(checkoutForm){
+      checkoutForm.addEventListener('submit', function(e){
+        e.preventDefault();
+        var name = document.getElementById('nameInput').value || '';
+        var email = document.getElementById('emailInput').value || '';
+        var payment = document.getElementById('paymentSelect').value || '';
+        var seats = Array.from(document.querySelectorAll('.seat.selected')).map(function(s){return s.dataset.id});
+        if(seats.length===0){
+          if(!confirm('Anda belum memilih kursi. Lanjutkan tanpa memilih kursi?')) return;
+        }
+        // compute final total again for summary
+        updateTotal();
+        var finalTotal = document.getElementById('totalPrice').textContent || '';
+
+        // Ambil nama event dari modal pesan tiket
+        var currentEventNameEl = document.getElementById('eventName');
+        var currentEventName = currentEventNameEl ? currentEventNameEl.textContent : 'Event';
+
+        // Isi teks di modal e-ticket
+        var ticketEventText  = document.getElementById('ticketEventText');
+        var ticketNameText   = document.getElementById('ticketNameText');
+        var ticketEmailText  = document.getElementById('ticketEmailText');
+        var ticketSeatText   = document.getElementById('ticketSeatText');
+        var ticketTotalText  = document.getElementById('ticketTotalText');
+
+        if (ticketEventText) ticketEventText.textContent = currentEventName;
+        if (ticketNameText)  ticketNameText.textContent  = 'Nama: ' + name;
+        if (ticketEmailText) ticketEmailText.textContent = 'Email: ' + email;
+        if (ticketSeatText)  ticketSeatText.textContent  = 'Kursi: ' + (seats.length ? seats.join(', ') : 'Tidak ada (free seating)');
+        if (ticketTotalText) ticketTotalText.textContent = 'Total: ' + finalTotal + ' (' + payment + ')';
+
+        // Tampilkan modal e-ticket
+        var eTicketEl = document.getElementById('eTicketModal');
+        if (eTicketEl) {
+          var eTicketModal = bootstrap.Modal.getOrCreateInstance(eTicketEl);
+          eTicketModal.show();
+        }
+
+        // reset form
+        checkoutForm.reset();
+        updateTotal();
+        // clear selected seats (dianggap sudah dibeli)
+        document.querySelectorAll('.seat.selected').forEach(function(s){
+          s.classList.remove('selected');
+          s.classList.add('sold');
+        });
+        updateSelected();
+        window.scrollTo({top:0, behavior:'smooth'});
+      });
+    }
+
+  }); // end DOMContentLoaded
+</script>
+</body>
+</html>
